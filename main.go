@@ -7,8 +7,8 @@ import (
 )
 
 func main() {
+	http.Handle("/", http.FileServer(http.Dir("./assets")))
 	http.HandleFunc("/dog", handleDog)
-	http.HandleFunc("/poodle.jpeg", handleFile)
 	http.ListenAndServe(":8080", nil)
 }
 
